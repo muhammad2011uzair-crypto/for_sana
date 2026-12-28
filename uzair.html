@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year Sana Darling ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  color: white;
+  background: linear-gradient(135deg,#170526,#661044,#b52b65);
+  overflow: hidden;
+}
+
+.card {
+  padding: 25px;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffd5e8;
+  font-size: 30px;
+}
+
+.gift {
+  font-size: 115px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-14px); }
+}
+
+.message {
+  display: none;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.message p {
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+button {
+  background: #ffb6d5;
+  color: #68113f;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 12px;
+}
+
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+  color: #ffb6d5;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="start">
+    <h1>A Special Gift For You ❤️</h1>
+
+    <p>Someone has a beautiful surprise for you...</p>
+
+    <div class="gift" onclick="openGift()">
+      🎁
+    </div>
+
+    <p>Tap to open your gift</p>
+  </div>
+
+  <div class="message" id="message">
+
+    <h1>Happy New Year Sana Darling! ❤️</h1>
+
+    <div style="font-size:65px">
+      🌹💝✨
+    </div>
+
+    <p>
+      May Allah bless you with every happiness
+      your heart wishes for this year.
+
+      May your life always be filled with love,
+      peace, success and endless smiles.
+
+      You deserve all the beautiful things
+      in this world.
+
+      Stay blessed and keep smiling.
+
+      I wish you a wonderful New Year,
+      my dear Sana Darling! ❤️
+    </p>
+
+    <h2>Stay Happy Always! ❤️</h2>
+
+    <button onclick="speak()">
+      🔊 Listen Again
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+const words =
+"Happy New Year, Sana Darling! May Allah bless you with every happiness your heart wishes for this year. May your life always be filled with love, peace, success and endless smiles. You deserve all the beautiful things in this world. Stay blessed and keep smiling. I wish you a wonderful New Year, my dear Sana Darling!";
+
+function openGift() {
+
+  document.getElementById("start").style.display = "none";
+
+  document.getElementById("message").style.display = "block";
+
+  speak();
+
+}
+
+function speak() {
+
+  if (!window.speechSynthesis) {
+    alert("Voice is not supported in this browser.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  let msg = new SpeechSynthesisUtterance(words);
+
+  msg.lang = "en-US";
+  msg.rate = 0.85;
+  msg.pitch = 1.2;
+
+  let voices = speechSynthesis.getVoices();
+
+  let femaleVoice = voices.find(v =>
+    v.lang.startsWith("en") &&
+    /female|samantha|zira|aria/i.test(v.name)
+  );
+
+  if (femaleVoice) {
+    msg.voice = femaleVoice;
+  }
+
+  speechSynthesis.speak(msg);
+
+}
+
+for (let i = 0; i < 25; i++) {
+
+  let h = document.createElement("div");
+
+  h.className = "heart";
+  h.innerHTML = "♥";
+
+  h.style.left = Math.random() * 100 + "%";
+
+  h.style.animationDelay = Math.random() * 6 + "s";
+
+  h.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(h);
+
+}
+
+</script>
+
+</body>
+</html>
